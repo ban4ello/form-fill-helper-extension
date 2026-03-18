@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form Fill Helper — Options</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <div>
+          <h1>Form Fill Helper</h1>
+          <p class="muted" data-i18n="manageText">
+            Manage saved profiles, defaults, and exclusions.
+          </p>
+        </div>
+        <div class="langRow">
+          <label class="muted" for="langSelect" data-i18n="language">Language</label>
+          <select id="langSelect" class="select small">
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2 data-i18n="savedProfiles">Saved profiles</h2>
+        <div class="row">
+          <button class="btn" id="exportBtn" data-i18n="exportJson">Export JSON</button>
+          <label class="btn file">
+            <span data-i18n="importJson">Import JSON</span>
+            <input type="file" id="importFile" accept="application/json" />
+          </label>
+          <button class="btn danger" id="deleteAllBtn" data-i18n="deleteAll">Delete all</button>
+        </div>
+        <pre class="pre" id="profilesSummary"></pre>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="exclusions">Exclusions</h2>
+        <p class="muted" data-i18n="exclusionsHelp">
+          Do not touch fields matching these CSS selectors (one per line).
+        </p>
+        <textarea id="exclusions" class="textarea" rows="7"></textarea>
+        <div class="row">
+          <button class="btn primary" id="saveExclusions" data-i18n="saveExclusions">Save exclusions</button>
+          <span class="muted" id="status"></span>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>
+

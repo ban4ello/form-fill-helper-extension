@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form Fill Helper</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <div class="title">Form Fill Helper</div>
+          <div class="subtitle" id="scopeSubtitle" data-i18n="thisSite">This site</div>
+        </div>
+        <div class="headerRight">
+          <select id="langSelect" class="langSelect" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+          <a class="link" href="#" id="openOptions" data-i18n="options">Options</a>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <button class="btn primary" id="fillSmart" data-i18n="autofillSmart">Autofill (smart)</button>
+          <button class="btn" id="clearAll" data-i18n="clear">Clear</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="saveProfile" data-i18n="saveValues">Save values</button>
+          <button class="btn" id="applyProfile" data-i18n="applySaved">Apply saved</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="fillRandom" data-i18n="randomize">Randomize</button>
+          <button class="btn" id="copyJson" data-i18n="copyJson">Copy as JSON</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <div class="label" data-i18n="profileScope">Profile scope</div>
+          <select id="scopeSelect" class="select">
+            <option value="origin" data-i18n="perOriginDefault">Per origin (default)</option>
+            <option value="hostname" data-i18n="perHostname">Per hostname</option>
+            <option value="path" data-i18n="perPath">Per path</option>
+          </select>
+        </div>
+        <div class="row between">
+          <div class="label" data-i18n="savedProfile">Saved profile</div>
+          <select id="profileSelect" class="select"></select>
+        </div>
+        <div class="hint" id="status"></div>
+      </section>
+    </div>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
+
